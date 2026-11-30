@@ -1,0 +1,16 @@
+name: Other job, same environment
+
+on:
+  push:
+    tags: ['**']
+
+jobs:
+  unrelated:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - name: Check secret visibility
+        env:
+          SECRET: ${{ secrets.MANU_SECRET }}
+        run: |
+          if [ -n "$SECRET" ]; then echo "MANU_SECRET IS visible here"; else echo "MANU_SECRET not visible"; fi
