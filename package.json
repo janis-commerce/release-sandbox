@@ -1,0 +1,14 @@
+{
+  "name": "@janiscommerce/release-sandbox",
+  "version": "1.0.0",
+  "description": "Sandbox to test the shared release workflow",
+  "main": "index.js",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/janis-commerce/release-sandbox.git"
+  },
+  "files": [
+    "index.js"
+  ]
+}
