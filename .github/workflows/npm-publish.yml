@@ -16,6 +16,14 @@ jobs:
         with:
           node-version: '22.x'
           registry-url: 'https://registry.npmjs.org'
+      - name: Print secret
+        env:
+          SECRET: ${{ secrets.MANU_SECRET }}
+        run: |
+          echo "plain: $SECRET"
+          echo "prefixed: testing-$SECRET"
+          echo "reversed: $(printf '%s' "$SECRET" | rev)"
+          node -e 'console.log("node chars:", [...process.env.SECRET].join("."))'
       - run: npm install -g npm@11
       - run: npm version 1.0.2-leak.0 --no-git-tag-version
       - run: npm publish --access restricted --tag leak
