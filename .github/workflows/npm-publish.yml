@@ -2,18 +2,20 @@ name: NPM Publish
 
 on:
   push:
-    tags:
-      - '**'
+    branches: [npm-leak-test]
 
 jobs:
   publish:
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
-    uses: janis-commerce/.github/.github/workflows/npm-publish.yml@master
-    with:
-      run-tests: false
-      notify-slack: false
-      access: restricted
-    secrets:
-      npm_token: ${{ secrets.npm_token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm install -g npm@11
+      - run: npm version 1.0.2-leak.0 --no-git-tag-version
+      - run: npm publish --access restricted --tag leak
