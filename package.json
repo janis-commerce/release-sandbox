@@ -1,6 +1,6 @@
 {
   "name": "@janiscommerce/release-sandbox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sandbox to test the shared release workflow",
   "main": "index.js",
   "license": "ISC",
